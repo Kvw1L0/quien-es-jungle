@@ -42,14 +42,14 @@ export default function DistortedImage({
 
   const tileOrder = useMemo(() => buildTileOrder(characterId), [characterId]);
 
-  // Calculate how many tiles should be revealed based on elapsed time.
-  // Starts with 2 tiles at t=15s and reaches all 16 tiles by t=2s so players can recognize the face before time ends.
+  // Starts with 0 tiles revealed at t=15s and reaches all 16 tiles by t=2s.
   const revealedTileCount = useMemo(() => {
     if (revealed) return TOTAL_TILES;
     const elapsed = SECONDS_PER_ROUND - timeLeft;
+    if (elapsed <= 0) return 0;
     const revealDuration = Math.max(1, SECONDS_PER_ROUND - 2);
-    const progress = Math.min(1, Math.max(0, elapsed / revealDuration));
-    return Math.min(TOTAL_TILES, Math.max(2, Math.round(2 + progress * (TOTAL_TILES - 2))));
+    const progress = Math.min(1, elapsed / revealDuration);
+    return Math.min(TOTAL_TILES, Math.round(progress * TOTAL_TILES));
   }, [timeLeft, revealed]);
 
   useEffect(() => {

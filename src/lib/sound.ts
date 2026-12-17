@@ -14,6 +14,10 @@ function getCtx(): AudioContext | null {
   return audioCtx;
 }
 
+export function unlockAudio() {
+  getCtx();
+}
+
 function playTone(freq: number, duration: number, type: OscillatorType = 'square', gainVal = 0.08, delay = 0) {
   const ctx = getCtx();
   if (!ctx) return;

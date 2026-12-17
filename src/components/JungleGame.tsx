@@ -31,16 +31,15 @@ import {
   playCountdownBeep,
   playFanfareSound,
   playWrongSound,
+  unlockAudio,
 } from '@/lib/sound';
 
 type Stage = 'lobby' | 'countdown' | 'playing' | 'reveal' | 'ranking';
 
-const AVATARS = ['⚡', '🎸', '🦁', '🎪', '🎩', '🤡', '🤹'];
-
 export default function JungleGame() {
   const [stage, setStage] = useState<Stage>('lobby');
   const [playerName, setPlayerName] = useState('');
-  const [avatar, setAvatar] = useState('⚡');
+  const avatar = '⚡';
   const [muted, setMuted] = useState(false);
 
   // Countdown state
@@ -88,6 +87,7 @@ export default function JungleGame() {
 
   const startNewGame = useCallback(() => {
     if (!playerName.trim()) return;
+    unlockAudio();
     const newRounds = buildGameRounds(ROUNDS_PER_GAME);
     setRounds(newRounds);
     setRoundIdx(0);
@@ -353,31 +353,6 @@ export default function JungleGame() {
               />
             </div>
 
-            <div>
-              <span className="block font-arcade text-[10px] text-white mb-2 uppercase tracking-wider">
-                Elige tu ícono
-              </span>
-              <div className="grid grid-cols-7 gap-1.5">
-                {AVATARS.map((em) => {
-                  const selected = avatar === em;
-                  return (
-                    <button
-                      key={em}
-                      type="button"
-                      onClick={() => setAvatar(em)}
-                      className={`h-11 rounded-lg text-xl flex items-center justify-center transition-all border-2 ${
-                        selected
-                          ? 'bg-[#f1f50f] border-[#f1f50f] scale-105 shadow-[0_0_12px_rgba(241,245,15,0.6)]'
-                          : 'bg-[#111] border-[#333] hover:border-[#f1f50f]/60'
-                      }`}
-                    >
-                      {em}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
             <button
               type="submit"
               disabled={!playerName.trim()}
@@ -403,7 +378,7 @@ export default function JungleGame() {
       {stage === 'countdown' && (
         <div className="fixed inset-0 z-30 bg-black/90 flex flex-col items-center justify-center p-6 text-center">
           <p className="font-arcade text-xs text-neutral-300 mb-6 uppercase tracking-widest">
-            {avatar} {playerName} · Prepárate
+            {playerName} · Prepárate
           </p>
           <div
             key={countdownVal}
