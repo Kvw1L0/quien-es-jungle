@@ -9,8 +9,6 @@ import {
   Timer,
   Trophy,
   User,
-  Volume2,
-  VolumeX,
   ArrowRight,
   Sparkles,
 } from 'lucide-react';
@@ -40,7 +38,7 @@ export default function JungleGame() {
   const [stage, setStage] = useState<Stage>('lobby');
   const [playerName, setPlayerName] = useState('');
   const avatar = '⚡';
-  const [muted, setMuted] = useState(false);
+  const muted = false;
 
   // Countdown state
   const [countdownVal, setCountdownVal] = useState<string>('3');
@@ -292,32 +290,20 @@ export default function JungleGame() {
     : 0;
 
   return (
-    <div className="relative min-h-screen w-full flex flex-col items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-[5px]">
+    <div className="relative h-dvh w-full flex flex-col items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-[5px] overflow-hidden">
       {/* Edge Glow Overlay */}
       <div
         className={`pointer-events-none fixed inset-0 z-50 transition-shadow duration-150 ${edgeShadowClass}`}
       />
 
-      {/* Top Controls */}
-      <div className="fixed top-4 right-4 z-40 flex items-center gap-2">
-        <button
-          type="button"
-          onClick={() => setMuted((m) => !m)}
-          aria-label={muted ? 'Activar sonido' : 'Silenciar sonido'}
-          className="jungle-btn-secondary p-2.5 flex items-center justify-center"
-        >
-          {muted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
-        </button>
-      </div>
-
       {/* STAGE 1: LOBBY */}
       {stage === 'lobby' && (
-        <main className="jungle-panel w-full max-w-[430px] p-6 sm:p-8 text-center">
-          <div className="flex flex-col items-center mb-5">
+        <main className="jungle-panel w-full max-w-[420px] p-5 sm:p-7 text-center">
+          <div className="flex flex-col items-center mb-4">
             <img
               src="/jungle/logo.png"
               alt="Jungle"
-              className="w-16 h-16 object-contain mb-3 drop-shadow-[0_0_12px_rgba(241,245,15,0.4)]"
+              className="w-14 h-14 object-contain mb-2.5 drop-shadow-[0_0_12px_rgba(241,245,15,0.4)]"
             />
             <h1 className="font-arcade text-xl sm:text-2xl text-[#f1f50f] leading-relaxed drop-shadow-[2px_2px_0_#000]">
               ¿QUIÉN ES?
@@ -393,9 +379,9 @@ export default function JungleGame() {
 
       {/* STAGE 3 & 4: PLAYING + REVEAL */}
       {(stage === 'playing' || stage === 'reveal') && currentRound && (
-        <main className="jungle-panel w-full max-w-[540px] p-4 sm:p-6">
+        <main className="jungle-panel w-full max-w-[520px] max-h-[95dvh] p-3.5 sm:p-5 flex flex-col justify-between">
           {/* HUD */}
-          <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b-2 border-[#f1f50f]/30">
+          <div className="flex items-center justify-between gap-2 pb-2 mb-2 border-b-2 border-[#f1f50f]/30">
             <div className="flex items-center gap-2">
               <span className="px-2.5 py-1 rounded bg-[#111] border border-[#f1f50f] font-arcade text-[10px] text-[#f1f50f]">
                 {roundIdx + 1}/{ROUNDS_PER_GAME}
@@ -424,7 +410,7 @@ export default function JungleGame() {
           </div>
 
           {/* Timer Bar */}
-          <div className="w-full h-2 bg-[#111] rounded-full overflow-hidden mb-4 border border-[#333]">
+          <div className="w-full h-1.5 bg-[#111] rounded-full overflow-hidden mb-3 border border-[#333]">
             <div
               className={`h-full transition-all duration-1000 ease-linear ${
                 timeLeft <= 4 ? 'bg-red-500' : 'bg-[#f1f50f]'
@@ -439,7 +425,7 @@ export default function JungleGame() {
           </div>
 
           {/* Character Image */}
-          <div className="mb-4">
+          <div className="mb-3">
             <DistortedImage
               characterId={currentRound.character.id}
               src={currentRound.character.image}
@@ -451,7 +437,7 @@ export default function JungleGame() {
 
           {/* Options (Playing) vs Result Banner (Reveal) */}
           {stage === 'playing' ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {currentRound.options.map((opt, i) => {
                 const letter = ['A', 'B', 'C', 'D'][i];
                 return (
@@ -459,12 +445,12 @@ export default function JungleGame() {
                     key={opt}
                     type="button"
                     onClick={() => handleAnswer(opt)}
-                    className="jungle-btn-secondary px-4 py-3.5 text-left flex items-center gap-3 group"
+                    className="jungle-btn-secondary px-3.5 py-2.5 sm:py-3 text-left flex items-center gap-2.5 group"
                   >
-                    <span className="w-7 h-7 shrink-0 rounded bg-[#f1f50f] text-black font-arcade text-[10px] flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <span className="w-6 h-6 shrink-0 rounded bg-[#f1f50f] text-black font-arcade text-[10px] flex items-center justify-center group-hover:scale-105 transition-transform">
                       {letter}
                     </span>
-                    <span className="font-bold text-sm sm:text-base text-white leading-tight">
+                    <span className="font-bold text-sm text-white leading-tight">
                       {opt}
                     </span>
                   </button>
@@ -472,16 +458,16 @@ export default function JungleGame() {
               })}
             </div>
           ) : (
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               <div
-                className={`p-4 rounded-xl border-2 text-center ${
+                className={`p-3 rounded-xl border-2 text-center ${
                   lastOutcome === 'correct'
                     ? 'bg-[#1a1c00] border-[#f1f50f]'
                     : 'bg-red-950/60 border-red-500'
                 }`}
               >
                 {lastOutcome === 'correct' ? (
-                  <p className="font-arcade text-xs sm:text-sm text-[#f1f50f] flex items-center justify-center gap-2">
+                  <p className="font-arcade text-xs text-[#f1f50f] flex items-center justify-center gap-2">
                     <Sparkles className="w-4 h-4" />
                     ¡CORRECTO! +{lastPoints} PTS
                   </p>
@@ -494,14 +480,14 @@ export default function JungleGame() {
                     ¡CASI! ERA {currentRound.character.name.toUpperCase()}
                   </p>
                 )}
-                <p className="text-lg font-bold text-white mt-1.5">
+                <p className="text-base sm:text-lg font-bold text-white mt-1">
                   {currentRound.character.name}
                 </p>
-                <p className="text-xs text-neutral-300 mt-0.5">
+                <p className="text-xs text-neutral-300">
                   {currentRound.character.hint}
                 </p>
                 {selectedOption && lastOutcome === 'wrong' && (
-                  <p className="text-[11px] text-red-300 mt-1">
+                  <p className="text-[11px] text-red-300 mt-0.5">
                     Elegiste: {selectedOption}
                   </p>
                 )}
@@ -510,7 +496,7 @@ export default function JungleGame() {
               <button
                 type="button"
                 onClick={() => advanceRound(score, correctCount, maxStreak)}
-                className="jungle-btn-primary w-full py-3.5 font-arcade text-xs uppercase flex items-center justify-center gap-2"
+                className="jungle-btn-primary w-full py-3 font-arcade text-xs uppercase flex items-center justify-center gap-2"
               >
                 {roundIdx + 1 < rounds.length ? 'Siguiente Foto' : 'Ver Ranking Final'}
                 <ArrowRight className="w-4 h-4" />
@@ -522,10 +508,10 @@ export default function JungleGame() {
 
       {/* STAGE 5: RANKING */}
       {stage === 'ranking' && (
-        <main className="jungle-panel w-full max-w-[540px] p-5 sm:p-7">
-          <div className="flex items-center justify-between gap-3 mb-4">
+        <main className="jungle-panel w-full max-w-[520px] max-h-[92dvh] p-4 sm:p-6 flex flex-col">
+          <div className="flex items-center justify-between gap-3 mb-3 shrink-0">
             <div className="flex items-center gap-2.5">
-              <Trophy className="w-6 h-6 text-[#f1f50f]" />
+              <Trophy className="w-5 h-5 text-[#f1f50f]" />
               <h2 className="font-arcade text-sm sm:text-base text-[#f1f50f]">
                 RANKING JUNGLE
               </h2>
@@ -537,18 +523,15 @@ export default function JungleGame() {
 
           {/* Personal Score Card (only if they just played) */}
           {rounds.length > 0 && (
-            <div className="p-4 rounded-xl bg-[#111] border-2 border-[#f1f50f] mb-5">
+            <div className="p-3 rounded-xl bg-[#111] border-2 border-[#f1f50f] mb-3 shrink-0">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2.5">
-                  <span className="text-2xl">{avatar}</span>
-                  <div>
-                    <p className="font-bold text-white capitalize text-base">
-                      {playerName}
-                    </p>
-                    <p className="text-xs text-neutral-400">
-                      {correctCount}/{ROUNDS_PER_GAME} aciertos · Racha máx x{maxStreak}
-                    </p>
-                  </div>
+                <div>
+                  <p className="font-bold text-white capitalize text-base">
+                    {playerName}
+                  </p>
+                  <p className="text-xs text-neutral-400">
+                    {correctCount}/{ROUNDS_PER_GAME} aciertos · Racha máx x{maxStreak}
+                  </p>
                 </div>
                 <div className="text-right">
                   <p className="font-arcade text-base sm:text-lg text-[#f1f50f]">
@@ -567,9 +550,9 @@ export default function JungleGame() {
           )}
 
           {/* Leaderboard List */}
-          <div className="space-y-2 max-h-[320px] overflow-y-auto pr-1 mb-5">
+          <div className="space-y-2 flex-1 min-h-0 overflow-y-auto pr-1 mb-4">
             {leaderboard.length === 0 ? (
-              <div className="py-10 text-center text-sm text-neutral-400 border border-dashed border-[#333] rounded-xl">
+              <div className="py-8 text-center text-sm text-neutral-400 border border-dashed border-[#333] rounded-xl">
                 Aún no hay puntajes registrados. ¡Sé el primero en jugar!
               </div>
             ) : (
@@ -579,7 +562,7 @@ export default function JungleGame() {
                 return (
                   <div
                     key={entry.id}
-                    className={`flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border-2 transition-all ${
+                    className={`flex items-center justify-between gap-3 px-3 py-2 rounded-xl border-2 transition-all ${
                       isMe
                         ? 'bg-[#252700] border-[#f1f50f] shadow-[0_0_14px_rgba(241,245,15,0.3)]'
                         : isFirst
@@ -587,9 +570,9 @@ export default function JungleGame() {
                         : 'bg-[#111] border-[#262626]'
                     }`}
                   >
-                    <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex items-center gap-2.5 min-w-0">
                       <span
-                        className={`w-7 h-7 shrink-0 rounded-md font-arcade text-[10px] flex items-center justify-center ${
+                        className={`w-6 h-6 shrink-0 rounded-md font-arcade text-[10px] flex items-center justify-center ${
                           isFirst
                             ? 'bg-[#f1f50f] text-black'
                             : 'bg-[#222] text-neutral-300'
@@ -597,7 +580,6 @@ export default function JungleGame() {
                       >
                         {idx + 1}
                       </span>
-                      <span className="text-xl shrink-0">{entry.avatar}</span>
                       <div className="min-w-0">
                         <p className="font-bold text-sm text-white truncate capitalize">
                           {entry.name} {isMe && <span className="text-[#f1f50f]">(Tú)</span>}
@@ -625,7 +607,7 @@ export default function JungleGame() {
           </div>
 
           {/* Actions */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 shrink-0">
             {playerName.trim() ? (
               <button
                 type="button"

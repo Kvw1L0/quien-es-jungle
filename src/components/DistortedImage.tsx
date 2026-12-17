@@ -71,7 +71,7 @@ export default function DistortedImage({
   }, [tileOrder, revealedTileCount, revealed]);
 
   return (
-    <div className="relative mx-auto w-full max-w-[270px] sm:max-w-[300px] aspect-square rounded-xl overflow-hidden border-4 border-[#f1f50f] bg-[#0a0a0a] shadow-[0_0_24px_rgba(241,245,15,0.2)]">
+    <div className="relative mx-auto w-full max-w-[min(240px,33dvh)] sm:max-w-[min(280px,37dvh)] aspect-square rounded-xl overflow-hidden border-4 border-[#f1f50f] bg-[#0a0a0a] shadow-[0_0_24px_rgba(241,245,15,0.2)]">
       <canvas
         ref={canvasRef}
         aria-label={revealed ? alt : 'Personaje por revelar'}
