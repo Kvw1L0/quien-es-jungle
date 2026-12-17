@@ -123,10 +123,7 @@ export function shuffleArray<T>(items: T[]): T[] {
 export interface GameRound {
   character: Character;
   options: string[];
-  distortion: 'pixelate' | 'blur' | 'swirl' | 'zoom';
 }
-
-const DISTORTIONS: GameRound['distortion'][] = ['pixelate', 'blur', 'swirl', 'zoom'];
 
 /**
  * Picks 5 random characters from the uploaded pool and fills the
@@ -135,7 +132,7 @@ const DISTORTIONS: GameRound['distortion'][] = ['pixelate', 'blur', 'swirl', 'zo
 export function buildGameRounds(count = ROUNDS_PER_GAME): GameRound[] {
   const selected = shuffleArray(CHARACTER_POOL).slice(0, count);
 
-  return selected.map((character, idx) => {
+  return selected.map((character) => {
     const distractorPool =
       character.gender === 'M' ? MALE_ACTORS : FEMALE_ACTRESSES;
 
@@ -146,12 +143,10 @@ export function buildGameRounds(count = ROUNDS_PER_GAME): GameRound[] {
     ).slice(0, 3);
 
     const options = shuffleArray([character.name, ...distractors]);
-    const distortion = DISTORTIONS[idx % DISTORTIONS.length];
 
     return {
       character,
       options,
-      distortion,
     };
   });
 }

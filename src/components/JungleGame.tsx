@@ -378,26 +378,10 @@ export default function JungleGame() {
               </div>
             </div>
 
-            {/* Quick rules */}
-            <div className="space-y-2 pt-1">
-              <div className="flex items-center gap-3 text-xs text-neutral-200">
-                <span className="w-8 h-8 shrink-0 rounded-lg bg-[#222] border border-[#f1f50f] flex items-center justify-center shadow-[0_0_10px_rgba(252,238,9,0.25)]">
-                  🖼️
-                </span>
-                <span>Adivina 5 personajes con efecto arcade</span>
-              </div>
-              <div className="flex items-center gap-3 text-xs text-neutral-200">
-                <span className="w-8 h-8 shrink-0 rounded-lg bg-[#222] border border-[#f1f50f] flex items-center justify-center shadow-[0_0_10px_rgba(252,238,9,0.25)]">
-                  ⏱️
-                </span>
-                <span>15s por foto · Más velocidad y racha = más puntos</span>
-              </div>
-            </div>
-
             <button
               type="submit"
               disabled={!playerName.trim()}
-              className="jungle-btn-primary w-full py-4 font-arcade text-xs sm:text-sm uppercase flex items-center justify-center gap-2 mt-2"
+              className="jungle-btn-primary w-full py-4 font-arcade text-xs sm:text-sm uppercase flex items-center justify-center gap-2 mt-4"
             >
               <Play className="w-4 h-4 fill-black" />
               Entrar a jugar
@@ -480,19 +464,14 @@ export default function JungleGame() {
           </div>
 
           {/* Character Image */}
-          <DistortedImage
-            characterId={currentRound.character.id}
-            src={currentRound.character.image}
-            alt={currentRound.character.name}
-            distortion={currentRound.distortion}
-            revealed={stage === 'reveal'}
-          />
-
-          {/* Category / Hint */}
-          <div className="text-center mt-3 mb-4">
-            <span className="inline-block px-3 py-1 rounded-full bg-[#111] border border-[#f1f50f]/50 text-xs font-semibold text-[#f1f50f]">
-              Categoría: {currentRound.character.category}
-            </span>
+          <div className="mb-4">
+            <DistortedImage
+              characterId={currentRound.character.id}
+              src={currentRound.character.image}
+              alt={currentRound.character.name}
+              timeLeft={timeLeft}
+              revealed={stage === 'reveal'}
+            />
           </div>
 
           {/* Options (Playing) vs Result Banner (Reveal) */}
