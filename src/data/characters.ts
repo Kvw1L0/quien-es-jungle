@@ -11,84 +11,60 @@ export interface Character {
 
 export const CHARACTER_POOL: Character[] = [
   {
-    id: 'amy-winehouse',
-    name: 'Amy Winehouse',
-    gender: 'F',
-    category: 'Música',
-    hint: 'Voz icónica del soul y jazz británico ("Back to Black")',
-    image: '/characters/Amy Winehouse.jpg',
-  },
-  {
-    id: 'elvis-presley',
-    name: 'Elvis Presley',
+    id: 'george-clooney',
+    name: 'George Clooney',
     gender: 'M',
-    category: 'Música',
-    hint: 'El Rey del Rock and Roll',
-    image: '/characters/Elvis Presley.jpg',
-  },
-  {
-    id: 'gustavo-cerati',
-    name: 'Gustavo Cerati',
-    gender: 'M',
-    category: 'Música',
-    hint: 'Líder de Soda Stereo y leyenda del rock en español',
-    image: '/characters/Gustavo Cerati.jpg',
+    category: 'Cine',
+    hint: 'Protagonista de Ocean’s Eleven y ganador del Óscar',
+    image: '/characters/George Clooney.jpg',
   },
   {
     id: 'jennifer-lopez',
-    name: 'Jennifer López',
+    name: 'Jennifer Lopez',
     gender: 'F',
-    category: 'Música y Cine',
-    hint: 'Estrella global del pop y el cine ("JLo")',
-    image: '/characters/Jennifer López.jpg',
+    category: 'Cine y Música',
+    hint: 'Estrella global del cine y el pop ("JLo")',
+    image: '/characters/jennifer lopez.jpg',
   },
   {
-    id: 'kurt-cobain',
-    name: 'Kurt Cobain',
+    id: 'jim-carrey',
+    name: 'Jim Carrey',
     gender: 'M',
-    category: 'Música',
-    hint: 'Vocalista y guitarrista de Nirvana',
-    image: '/characters/Kurt Cobain.jpg',
+    category: 'Cine',
+    hint: 'Ícono de la comedia ("La Máscara", "The Truman Show")',
+    image: '/characters/jim carrey.jpg',
   },
   {
-    id: 'madona',
-    name: 'Madona',
+    id: 'john-travolta',
+    name: 'John Travolta',
+    gender: 'M',
+    category: 'Cine',
+    hint: 'Protagonista de "Grease", "Fiebre de Sábado por la Noche" y "Pulp Fiction"',
+    image: '/characters/john travolta.jpg',
+  },
+  {
+    id: 'julia-roberts',
+    name: 'Julia Roberts',
     gender: 'F',
-    category: 'Música',
-    hint: 'La Reina del Pop',
-    image: '/characters/Madona.jpg',
+    category: 'Cine',
+    hint: 'Ganadora del Óscar, protagonista de "Mujer Bonita"',
+    image: '/characters/julia roberts.jpg',
   },
   {
-    id: 'michael-jackson',
-    name: 'Michael Jackson',
+    id: 'nicholas-cage',
+    name: 'Nicholas Cage',
     gender: 'M',
-    category: 'Música',
-    hint: 'El Rey del Pop ("Thriller")',
-    image: '/characters/Michael Jackson.jpg',
+    category: 'Cine',
+    hint: 'Actor ganador del Óscar ("Contracara", "La Leyenda del Tesoro Perdido")',
+    image: '/characters/nicholas cage.webp',
   },
   {
-    id: 'mick-jagger',
-    name: 'Mick Jagger',
+    id: 'tom-hanks',
+    name: 'Tom Hanks',
     gender: 'M',
-    category: 'Música',
-    hint: 'Vocalista de The Rolling Stones',
-    image: '/characters/Mick Jagger.jpg',
-  },
-  {
-    id: 'ricky-martin',
-    name: 'Ricky Martin',
-    gender: 'M',
-    category: 'Música',
-    hint: 'Ícono puertorriqueño del pop latino',
-    image: '/characters/Ricky Martin.jpg',
-  },
-  {
-    id: 'rihana',
-    name: 'Rihana',
-    gender: 'F',
-    category: 'Música',
-    hint: 'Estrella del pop y R&B ("Umbrella")',
-    image: '/characters/Rihana.jpg',
+    category: 'Cine',
+    hint: 'Doble ganador del Óscar ("Forrest Gump", "Náufrago")',
+    image: '/characters/tom hanks.jpg',
   },
 ];
 
@@ -109,6 +85,8 @@ const MALE_ACTORS: string[] = [
   'Ricardo Darín',
   'Gael García Bernal',
   'Chris Hemsworth',
+  'Morgan Freeman',
+  'Al Pacino',
 ];
 
 const FEMALE_ACTRESSES: string[] = [
@@ -122,12 +100,12 @@ const FEMALE_ACTRESSES: string[] = [
   'Salma Hayek',
   'Zendaya',
   'Anne Hathaway',
-  'Julia Roberts',
   'Nicole Kidman',
   'Sandra Bullock',
   'Cate Blanchett',
   'Charlize Theron',
   'Sofía Vergara',
+  'Cameron Diaz',
 ];
 
 export const ROUNDS_PER_GAME = 5;
@@ -151,7 +129,7 @@ export interface GameRound {
 const DISTORTIONS: GameRound['distortion'][] = ['pixelate', 'blur', 'swirl', 'zoom'];
 
 /**
- * Picks 5 random characters from the uploaded celebrity pool and fills the
+ * Picks 5 random characters from the uploaded pool and fills the
  * 3 wrong options with random actor/actress names matching the character's gender.
  */
 export function buildGameRounds(count = ROUNDS_PER_GAME): GameRound[] {
