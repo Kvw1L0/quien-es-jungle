@@ -1,0 +1,108 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// This security rules file assumes the following data structures:
+//
+// Collection: leaderboard
+// Document ID: auto-generated
+// Fields:
+//   - name: string (required, 1..24 chars, non-whitespace) - Guest player display name
+//   - avatar: string (required, 1..8 chars) - Player emoji avatar
+//   - score: int (required, 0..10000) - Total 5-round game score
+//   - correctCount: int (required, 0..5) - Number of correct answers
+//   - maxStreak: int (required, 0..5) - Longest consecutive correct streak
+//   - createdAt: timestamp (required, == request.time) - Server-assigned creation time
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if user owns the resource (for user-owned documents)
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Validate required fields exist
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate that the document contains only the allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate string length bounds
+    function validStringLength(value, minLen, maxLen) {
+      return value is string &&
+        value.size() >= minLen &&
+        value.size() <= maxLen;
+    }
+
+    // Validate integer range bounds
+    function validIntRange(value, minVal, maxVal) {
+      return value is int &&
+        value >= minVal &&
+        value <= maxVal;
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidLeaderboardEntry(data) {
+      let allowedFields = [
+        'name',
+        'avatar',
+        'score',
+        'correctCount',
+        'maxStreak',
+        'createdAt'
+      ];
+
+      return hasRequiredFields(allowedFields) &&
+        hasOnlyAllowedFields(allowedFields) &&
+        validStringLength(data.name, 1, 24) &&
+        data.name.trim().size() >= 1 &&
+        validStringLength(data.avatar, 1, 8) &&
+        validIntRange(data.score, 0, 10000) &&
+        validIntRange(data.correctCount, 0, 5) &&
+        validIntRange(data.maxStreak, 0, 5) &&
+        data.createdAt is timestamp &&
+        data.createdAt == request.time;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /leaderboard/{entryId} {
+      // Public read for global ranking (no PII stored in leaderboard entries)
+      allow get, list: if true;
+
+      // Public create for guest score submissions with strict schema & type validation
+      allow create: if isValidLeaderboardEntry(request.resource.data);
+
+      // Immutable leaderboard: prevent tampering with or deleting existing scores
+      allow update, delete: if false;
+    }
+
+    // Default deny all other collections and documents
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
